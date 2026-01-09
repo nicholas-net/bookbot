@@ -1,4 +1,5 @@
-from stats import get_number_of_words
+from stats import get_number_of_words, get_character_count
+
 
 def get_book_text(file_path: str):
     """
@@ -18,7 +19,9 @@ def main():
     book_path = "/home/nicholas/workspace/github.com/nicholas-net/bookbot/books/frankenstein.txt"
     book_text = get_book_text(book_path)
     word_count = get_number_of_words(book_text)
-    print(f"Found {len(word_count)} total words")
+    char_count = get_character_count(book_text)
+    print(f"Found {word_count} total words")
+    print(char_count)
 
 if __name__ == "__main__":
     main()
