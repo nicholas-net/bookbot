@@ -1,6 +1,8 @@
 from stats import get_number_of_words, get_character_count, create_dictionary_of_characters, \
     sort_dictionary_of_characters
 
+import sys
+
 
 def get_book_text(file_path: str):
     """
@@ -17,7 +19,11 @@ def get_book_text(file_path: str):
     return file_contents
 
 def main():
-    book_path = "/home/nicholas/workspace/github.com/nicholas-net/bookbot/books/frankenstein.txt"
+
+    book_path = sys.argv[1]
+    print(book_path)
+    print("Usage: python3 main.py <path_to_book>")
+
     book_text = get_book_text(book_path)
     word_count = get_number_of_words(book_text)
     char_count = get_character_count(book_text)
@@ -34,6 +40,8 @@ def main():
         count = sorted_char_dict[i]["num"]
         if char.isalpha():
             print(f"{char}: {count}")
+
+    sys.exit(1)
 
 if __name__ == "__main__":
     main()
